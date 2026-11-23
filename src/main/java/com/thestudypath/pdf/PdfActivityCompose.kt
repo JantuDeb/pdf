@@ -322,6 +322,14 @@ open class PdfActivityCompose : AppCompatActivity() {
     protected open fun providePdfTheme(darkTheme: Boolean): PdfTheme = PdfTheme.default(darkTheme)
 
     /** The bar above the page. Override to draw it with the host's own components. */
+    /**
+     * The host's sheets and dialogs, drawn over the whole reader: the page, its bars and the
+     * reader's own sheets (a save sheet, a sign-in sheet). Draws nothing by default. Whatever it
+     * draws takes touches only where it draws, so an empty layer lets them through to the page.
+     */
+    @Composable
+    protected open fun HostOverlays() = Unit
+
     @Composable
     protected open fun TopBar(
         state: PdfReaderState,
@@ -449,6 +457,8 @@ open class PdfActivityCompose : AppCompatActivity() {
                         )
                 }
             }
+            // The host's own sheets and dialogs, over the reader's, outside the reader's theme.
+            HostOverlays()
         }
     }
 
