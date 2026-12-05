@@ -2,7 +2,6 @@ package com.thestudypath.pdf.ui
 
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.InteractionSource
@@ -421,7 +420,10 @@ private fun androidx.compose.ui.semantics.SemanticsPropertyReceiver.contentDescr
     this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf(text)
 }
 
-/** News that needs no decision: a light raised card that leaves by itself. 14dp from the sides, 22dp up. */
+/**
+ * News that needs no decision, leaving by itself: a pill as wide as its words, centred, in the
+ * inverse of the theme (dark on light, light on dark), as the app's snackbar is. 22dp up.
+ */
 @Composable
 private fun PdfSnackbar(
     message: String,
@@ -433,15 +435,14 @@ private fun PdfSnackbar(
         modifier =
             modifier
                 .padding(start = 14.dp, end = 14.dp, bottom = 22.dp)
-                .fillMaxWidth()
+                .widthIn(max = 520.dp)
                 .pdfShadow(theme.colors, SnackbarShape, y = 10, blur = 24, alpha = if (theme.colors.isDark) 0.5f else 0.16f)
                 .clip(SnackbarShape)
-                .background(theme.colors.surfaceRaised)
-                .border(1.dp, theme.colors.line, SnackbarShape)
+                .background(theme.colors.ink)
                 .semantics { liveRegion = LiveRegionMode.Polite }
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 20.dp, vertical = 12.dp),
         style = theme.typography.message,
-        color = theme.colors.ink,
+        color = theme.colors.surface,
     )
 }
 
@@ -721,7 +722,7 @@ private fun PdfSecondaryButton(
 
 private val ControlShape = RoundedCornerShape(12.dp)
 private val CardShape = RoundedCornerShape(16.dp)
-private val SnackbarShape = RoundedCornerShape(14.dp)
+private val SnackbarShape = RoundedCornerShape(percent = 50)
 private val SheetCornerShape = RoundedCornerShape(28.dp)
 private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 private val PillShape = RoundedCornerShape(percent = 50)
